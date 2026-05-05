@@ -2,6 +2,9 @@
 global:
   scrape_interval: 5s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
 
+rule_files:
+  - "alert_rules.yml"
+
 scrape_configs:
   - job_name: "prometheus"
     static_configs:
@@ -19,6 +22,16 @@ scrape_configs:
     static_configs:
       - targets:
           - engeniusam.github.io
+
+  - job_name: "node_app"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["localhost:4000"]
   # scrape_timeout is set to the global default (10s).
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["localhost:4000"]
 
 # Alertmanager configuration
